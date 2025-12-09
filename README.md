@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# ULC TimeTrack
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Zeiterfassungs-App für IT-Beratungsunternehmen mit Budgetverwaltung.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Dashboard** - Übersicht mit KPIs, Schnell-Zeiterfassung und letzten Einträgen
+- **Kundenverwaltung** - Kunden mit Firma und Kontaktdaten anlegen
+- **Bestellungen/Projekte** - Budgets in Stunden und Stundensätze definieren
+- **Zeiterfassung** - Arbeitszeit pro Projekt erfassen mit Filter und CSV-Export
+- **Budget-Tracking** - Visuelle Fortschrittsanzeige mit Warnungen bei Überschreitung
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + TypeScript
+- Vite (Build Tool)
+- TailwindCSS (Styling)
+- Lucide React (Icons)
+- LocalStorage (Datenpersistenz)
 
-## Expanding the ESLint configuration
+## Lokale Entwicklung
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# Abhängigkeiten installieren
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# Entwicklungsserver starten
+npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Produktions-Build erstellen
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Deployment auf Render.com
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Option 1: Blueprint (empfohlen)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Repository auf GitHub verbinden
+2. In Render Dashboard: **New** → **Blueprint**
+3. Repository auswählen - `render.yaml` wird automatisch erkannt
+4. Deploy starten
+
+### Option 2: Manuell
+
+1. In Render Dashboard: **New** → **Static Site**
+2. Repository verbinden
+3. Einstellungen:
+   - **Build Command:** `npm install && npm run build`
+   - **Publish Directory:** `dist`
+4. Deploy starten
+
+## Lizenz
+
+MIT
