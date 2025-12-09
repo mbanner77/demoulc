@@ -1,12 +1,12 @@
 import { useState, useEffect, useMemo } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import {
-  Clock, Users, FolderOpen, LayoutDashboard, Plus, Trash2, Edit, Save, X,
-  TrendingUp, Euro, AlertTriangle, CheckCircle, Pause, Download, Search,
+  Clock, Users, LayoutDashboard, Plus, Trash2, Edit, Save, X,
+  Euro, AlertTriangle, Download, Search,
   Calendar, Zap, Building2, Mail, Timer, Filter, ArrowUpRight, Copy,
   PlayCircle, PauseCircle, CheckCircle2, BarChart3, Target, Briefcase
 } from 'lucide-react';
-import type { Customer, Order, TimeEntry, AppState } from './types';
+import type { Order, AppState } from './types';
 import { loadState, saveState, getOrderStats } from './store';
 
 type View = 'dashboard' | 'customers' | 'orders' | 'timeEntries';
@@ -117,7 +117,6 @@ function App() {
 
   // Helpers
   const getCustomerName = (id: string) => state.customers.find(c => c.id === id)?.name || '—';
-  const getCustomerCompany = (id: string) => state.customers.find(c => c.id === id)?.company || '';
   const getOrderName = (id: string) => state.orders.find(o => o.id === id)?.projectName || '—';
   const getCustomerForOrder = (id: string) => { const o = state.orders.find(o => o.id === id); return o ? getCustomerName(o.customerId) : '—'; };
   const getCustomerStats = (id: string) => {
