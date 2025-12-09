@@ -174,41 +174,41 @@ function App() {
   return (
     <div className="flex min-h-screen">
       {/* Sidebar */}
-      <aside className="w-72 glass-dark text-white p-6 flex flex-col shadow-2xl">
+      <aside className="w-72 glass-dark text-slate-900 p-6 flex flex-col shadow-sm">
         <div className="mb-10">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+            <div className="w-12 h-12 bg-slate-900 rounded-2xl flex items-center justify-center shadow-sm">
               <Timer className="w-7 h-7" />
             </div>
             <div>
-              <h1 className="text-xl font-bold">TimeTrack</h1>
-              <p className="text-xs text-slate-400">IT-Beratung</p>
+              <h1 className="text-xl font-semibold tracking-tight">TimeTrack</h1>
+              <p className="text-xs text-slate-500">IT-Beratung</p>
             </div>
           </div>
         </div>
 
-        <nav className="space-y-1.5 flex-1">
+        <nav className="space-y-1.5 flex-1 mt-4">
           {navItems.map(item => (
             <button key={item.id} onClick={() => setCurrentView(item.id as View)}
-              className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-300 group ${
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm transition-colors ${
                 currentView === item.id
-                  ? `bg-gradient-to-r from-${item.color}-500 to-${item.color}-600 text-white shadow-lg shadow-${item.color}-500/30`
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:bg-slate-100'
               }`}>
-              <item.icon className={`w-5 h-5 ${currentView !== item.id && 'group-hover:scale-110 transition-transform'}`} />
+              <item.icon className="w-4 h-4" />
               <span className="font-medium">{item.label}</span>
-              {currentView === item.id && <div className="ml-auto w-2 h-2 bg-white rounded-full" />}
+              {currentView === item.id && <div className="ml-auto w-1.5 h-1.5 bg-white rounded-full" />}
             </button>
           ))}
         </nav>
 
-        <div className="space-y-4">
-          <div className="p-4 bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl border border-slate-700/50">
-            <div className="flex items-center gap-2 text-slate-400 text-xs uppercase tracking-wider mb-2">
+        <div className="space-y-4 mt-6">
+          <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+            <div className="flex items-center gap-2 text-slate-500 text-xs uppercase tracking-wider mb-2">
               <BarChart3 className="w-4 h-4" /> Diesen Monat
             </div>
-            <div className="text-3xl font-bold text-white">{thisMonthHours.toFixed(1)}h</div>
-            <div className="text-sm text-slate-400">{formatCurrency(thisMonthHours * (state.orders[0]?.hourlyRate || 100))}</div>
+            <div className="text-2xl font-semibold text-slate-900">{thisMonthHours.toFixed(1)}h</div>
+            <div className="text-sm text-slate-500">{formatCurrency(thisMonthHours * (state.orders[0]?.hourlyRate || 100))}</div>
           </div>
           <div className="text-center text-xs text-slate-500">
             {state.customers.length} Kunden · {state.orders.length} Projekte
@@ -225,8 +225,8 @@ function App() {
             <div className="space-y-8 animate-fade-in">
               <div className="flex justify-between items-start">
                 <div>
-                  <h2 className="text-3xl font-bold text-white mb-1">Willkommen zurück</h2>
-                  <p className="text-white/60">{new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                  <h2 className="text-3xl font-semibold text-slate-900 mb-1">Willkommen zurück</h2>
+                  <p className="text-slate-500">{new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
                 </div>
               </div>
 
